@@ -1,0 +1,286 @@
+{
+    "agencia_viagens": {
+        "label": "Agência de viagens",
+        "questions": [
+            {
+                "id": "nome",
+                "field_key": "nome_completo",
+                "label": "Nome completo",
+                "question": "Para começar, me informe seu nome completo.",
+                "validation": "nome",
+                "required": true,
+                "active": true,
+                "order": 10,
+                "is_core": true
+            },
+            {
+                "id": "email",
+                "field_key": "email",
+                "label": "E-mail",
+                "question": "Agora me informe seu melhor e-mail.",
+                "validation": "email",
+                "required": true,
+                "active": true,
+                "order": 20,
+                "is_core": true
+            },
+            {
+                "id": "destino",
+                "field_key": "destino",
+                "label": "Destino desejado",
+                "question": "Qual é o destino desejado?",
+                "validation": "destino",
+                "required": true,
+                "active": true,
+                "order": 30,
+                "is_core": true
+            },
+            {
+                "id": "viajantes",
+                "field_key": "quantos_viajantes",
+                "label": "Quantidade de viajantes",
+                "question": "Quantas pessoas irão?",
+                "validation": "viajantes",
+                "required": true,
+                "active": true,
+                "order": 40,
+                "is_core": true
+            },
+            {
+                "id": "origem",
+                "field_key": "cidade_origem",
+                "label": "Cidade de origem",
+                "question": "Qual é a cidade de origem?",
+                "validation": "origem",
+                "required": true,
+                "active": true,
+                "order": 50,
+                "is_core": true
+            },
+            {
+                "id": "investimento",
+                "field_key": "investimento_aproximado",
+                "label": "Investimento previsto",
+                "question": "Qual é o valor aproximado de investimento que você pretende?",
+                "validation": "investimento",
+                "required": true,
+                "active": true,
+                "order": 60,
+                "is_core": true
+            }
+        ]
+    },
+    "imobiliaria": {
+        "label": "Imobiliária",
+        "questions": [
+            {
+                "id": "nome",
+                "field_key": "nome_completo",
+                "label": "Nome completo",
+                "question": "Para começar, qual é seu nome completo?",
+                "validation": "nome",
+                "required": true,
+                "active": true,
+                "order": 10,
+                "is_core": true
+            },
+            {
+                "id": "email",
+                "field_key": "email",
+                "label": "E-mail",
+                "question": "Qual é seu melhor e-mail?",
+                "validation": "email",
+                "required": true,
+                "active": true,
+                "order": 20,
+                "is_core": true
+            },
+            {
+                "id": "cidade_interesse",
+                "field_key": "cidade_interesse",
+                "label": "Cidade de interesse",
+                "question": "Em qual cidade você procura o imóvel?",
+                "validation": "texto",
+                "required": true,
+                "active": true,
+                "order": 30,
+                "is_core": false
+            },
+            {
+                "id": "tipo_imovel",
+                "field_key": "tipo_imovel",
+                "label": "Tipo de imóvel",
+                "question": "Qual tipo de imóvel você procura?",
+                "validation": "texto",
+                "required": true,
+                "active": true,
+                "order": 40,
+                "is_core": false
+            },
+            {
+                "id": "investimento",
+                "field_key": "investimento_aproximado",
+                "label": "Faixa de investimento",
+                "question": "Qual é a faixa de investimento prevista?",
+                "validation": "investimento",
+                "required": true,
+                "active": true,
+                "order": 50,
+                "is_core": true
+            },
+            {
+                "id": "prazo",
+                "field_key": "prazo_compra_locacao",
+                "label": "Prazo",
+                "question": "Qual é o prazo desejado para compra ou locação?",
+                "validation": "texto",
+                "required": false,
+                "active": true,
+                "order": 60,
+                "is_core": false
+            }
+        ]
+    },
+    "clinica": {
+        "label": "Clínica",
+        "questions": [
+            {
+                "id": "nome",
+                "field_key": "nome_completo",
+                "label": "Nome completo",
+                "question": "Para começar, qual é seu nome completo?",
+                "validation": "nome",
+                "required": true,
+                "active": true,
+                "order": 10,
+                "is_core": true
+            },
+            {
+                "id": "email",
+                "field_key": "email",
+                "label": "E-mail",
+                "question": "Qual é seu melhor e-mail?",
+                "validation": "email",
+                "required": true,
+                "active": true,
+                "order": 20,
+                "is_core": true
+            },
+            {
+                "id": "especialidade",
+                "field_key": "especialidade_desejada",
+                "label": "Especialidade desejada",
+                "question": "Qual especialidade ou atendimento você procura?",
+                "validation": "texto",
+                "required": true,
+                "active": true,
+                "order": 30,
+                "is_core": false
+            },
+            {
+                "id": "convenio",
+                "field_key": "convenio",
+                "label": "Convênio",
+                "question": "Você possui convênio? Se sim, qual?",
+                "validation": "texto",
+                "required": false,
+                "active": true,
+                "order": 40,
+                "is_core": false
+            },
+            {
+                "id": "horario",
+                "field_key": "preferencia_horario",
+                "label": "Preferência de horário",
+                "question": "Qual é sua preferência de horário para atendimento?",
+                "validation": "texto",
+                "required": false,
+                "active": true,
+                "order": 50,
+                "is_core": false
+            },
+            {
+                "id": "urgencia",
+                "field_key": "urgencia_atendimento",
+                "label": "Urgência",
+                "question": "Esse atendimento é urgente?",
+                "validation": "texto",
+                "required": false,
+                "active": true,
+                "order": 60,
+                "is_core": false
+            }
+        ]
+    },
+    "consultoria": {
+        "label": "Consultoria",
+        "questions": [
+            {
+                "id": "nome",
+                "field_key": "nome_completo",
+                "label": "Nome completo",
+                "question": "Para começar, qual é seu nome completo?",
+                "validation": "nome",
+                "required": true,
+                "active": true,
+                "order": 10,
+                "is_core": true
+            },
+            {
+                "id": "email",
+                "field_key": "email",
+                "label": "E-mail corporativo",
+                "question": "Qual é seu melhor e-mail corporativo?",
+                "validation": "email",
+                "required": true,
+                "active": true,
+                "order": 20,
+                "is_core": true
+            },
+            {
+                "id": "empresa",
+                "field_key": "nome_empresa",
+                "label": "Empresa",
+                "question": "Qual é o nome da empresa?",
+                "validation": "texto",
+                "required": true,
+                "active": true,
+                "order": 30,
+                "is_core": false
+            },
+            {
+                "id": "desafio",
+                "field_key": "principal_desafio",
+                "label": "Principal desafio",
+                "question": "Qual é o principal desafio que você quer resolver?",
+                "validation": "texto",
+                "required": true,
+                "active": true,
+                "order": 40,
+                "is_core": false
+            },
+            {
+                "id": "tamanho_empresa",
+                "field_key": "tamanho_empresa",
+                "label": "Tamanho da empresa",
+                "question": "Qual é o tamanho aproximado da empresa?",
+                "validation": "texto",
+                "required": false,
+                "active": true,
+                "order": 50,
+                "is_core": false
+            },
+            {
+                "id": "horario_contato",
+                "field_key": "melhor_horario_contato",
+                "label": "Melhor horário",
+                "question": "Qual é o melhor horário para contato?",
+                "validation": "texto",
+                "required": false,
+                "active": true,
+                "order": 60,
+                "is_core": false
+            }
+        ]
+    }
+}

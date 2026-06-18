@@ -1,0 +1,39 @@
+# macOS
+.DS_Store
+
+# Local credentials and environment-specific configuration
+conf/database.php
+conf/deploy_ftp.local.php
+conf/twilio_whatsapp_sender.conf
+.env
+.env.*
+
+# Runtime state and private data
+twilio_sessions.json
+twilio_leads.csv
+twilio_whatsapp_history.csv
+logs/
+backup/
+system_backups/
+lead_links/
+
+# Caches
+conf/twilio_balance_cache.json
+conf/twilio_template_status_cache.json
+
+# User/admin data
+conf/users.json
+conf/initial_admin_password.txt
+
+# Local scheduled/runtime data
+conf/scheduled_messages.json
+
+# Uploaded files from production
+uploads/
+
+# Dependencies and temporary files
+vendor/
+node_modules/
+*.log
+*.tmp
+*.bak

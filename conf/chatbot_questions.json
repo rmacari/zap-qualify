@@ -1,0 +1,68 @@
+[
+    {
+        "id": "nome",
+        "field_key": "nome_completo",
+        "label": "Nome completo",
+        "question": "Para começar, me informe seu nome completo.",
+        "validation": "nome",
+        "required": true,
+        "active": true,
+        "order": 10,
+        "is_core": true
+    },
+    {
+        "id": "email",
+        "field_key": "email",
+        "label": "E-mail",
+        "question": "Agora me informe seu melhor e-mail.",
+        "validation": "email",
+        "required": true,
+        "active": true,
+        "order": 20,
+        "is_core": true
+    },
+    {
+        "id": "destino",
+        "field_key": "destino",
+        "label": "Destino desejado",
+        "question": "Qual é o destino desejado?",
+        "validation": "destino",
+        "required": true,
+        "active": true,
+        "order": 30,
+        "is_core": true
+    },
+    {
+        "id": "viajantes",
+        "field_key": "quantos_viajantes",
+        "label": "Quantidade de viajantes",
+        "question": "Quantas pessoas irão?",
+        "validation": "viajantes",
+        "required": true,
+        "active": true,
+        "order": 40,
+        "is_core": true
+    },
+    {
+        "id": "origem",
+        "field_key": "cidade_origem",
+        "label": "Cidade de origem",
+        "question": "Qual é a cidade de origem?",
+        "validation": "origem",
+        "required": true,
+        "active": true,
+        "order": 50,
+        "is_core": true
+    },
+    {
+        "id": "investimento",
+        "field_key": "investimento_aproximado",
+        "label": "Investimento previsto",
+        "question": "Qual é o valor aproximado de investimento que você pretende?",
+        "validation": "investimento",
+        "required": true,
+        "active": true,
+        "order": 60,
+        "is_core": true
+    }
+]
