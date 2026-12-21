@@ -7,7 +7,22 @@ Função: redirecionar links curtos de leads para o WhatsApp oficial da Macari T
 declare(strict_types=1);
 
 const LEAD_LINKS_DIR = __DIR__ . '/lead_links';
-const DEFAULT_WHATSAPP_NUMBER = '5548992254870';
+const CONFIG_PATH = __DIR__ . '/conf/twilio_whatsapp_sender.conf';
+
+function get_default_whatsapp_number(): string
+{
+    if (is_file(CONFIG_PATH)) {
+        $lines = @file(CONFIG_PATH, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if (str_starts_with($line, 'COMPANY_WHATSAPP_NUMBER=')) {
+                $val = trim(substr($line, strlen('COMPANY_WHATSAPP_NUMBER=')), " \t\n\r\0\x0B\"'");
+                return preg_replace('/[^0-9]/', '', $val) ?? '';
+            }
+        }
+    }
+    return '';
+}
 
 function safe_redirect(string $url): void
 {
@@ -23,7 +38,10 @@ function error_page(string $message, int $statusCode = 404): void
     echo '<meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="font-family:Arial,sans-serif;padding:32px;line-height:1.5">';
     echo '<h1>Link indisponível</h1>';
     echo '<p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p>';
-    echo '<p><a href="https://wa.me/' . DEFAULT_WHATSAPP_NUMBER . '">Falar com a Macari Travel</a></p>';
+    $defaultNumber = get_default_whatsapp_number();
+    if ($defaultNumber !== '') {
+        echo '<p><a href="https://wa.me/' . $defaultNumber . '">Falar pelo WhatsApp</a></p>';
+    }
     echo '</body></html>';
     exit;
 }
@@ -55,11 +73,14 @@ if ($expiresAt !== false && $expiresAt < time()) {
     error_page('Este link expirou.', 410);
 }
 
-$number = preg_replace('/[^0-9]/', '', (string)($data['whatsapp_number'] ?? DEFAULT_WHATSAPP_NUMBER));
-$message = (string)($data['message'] ?? 'Olá! Vim pelo atendimento automático da Macari Travel.');
+$number = preg_replace('/[^0-9]/', '', (string)($data['whatsapp_number'] ?? get_default_whatsapp_number()));
+$message = (string)($data['message'] ?? 'Olá! Vim pelo atendimento automático.');
 
 if ($number === '') {
-    $number = DEFAULT_WHATSAPP_NUMBER;
+    $number = get_default_whatsapp_number();
+}
+if ($number === '') {
+    error_page('Número de atendimento não configurado.', 500);
 }
 
 safe_redirect('https://wa.me/' . $number . '?text=' . rawurlencode($message));
