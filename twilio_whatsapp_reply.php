@@ -12,9 +12,62 @@ const LEADS_CSV_PATH = __DIR__ . '/twilio_leads.csv';
 const SMTP_CONFIG_PATH = __DIR__ . '/conf/twilio_whatsapp_sender.conf';
 const EMAIL_DEBUG_LOG_PATH = __DIR__ . '/logs/lead_email_notification.log';
 const WHATSAPP_DEBUG_LOG_PATH = __DIR__ . '/logs/lead_whatsapp_sms_notification.log';
-const PUBLIC_ZAP_BASE_URL = 'https://macaritravel.com/zapqualify';
-const MACARI_WHATSAPP_NUMBER = '5548992254870';
-const WHATSAPP_EMPRESA_LINK = 'https://wa.me/' . MACARI_WHATSAPP_NUMBER;
+const PUBLIC_ZAP_BASE_URL = '';
+const MACARI_WHATSAPP_NUMBER = '';
+const WHATSAPP_EMPRESA_LINK = '';
+
+function get_public_zap_base_url(): string
+{
+    $cfg = loadTwilioConfig(SMTP_CONFIG_PATH);
+    $url = trim((string)($cfg['PUBLIC_ZAP_BASE_URL'] ?? ''));
+    if ($url !== '') {
+        return rtrim($url, '/');
+    }
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $host = (string)($_SERVER['HTTP_HOST'] ?? '');
+    $dir = rtrim(dirname((string)($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+    return $host !== '' ? "{$scheme}://{$host}{$dir}" : '';
+}
+
+function get_company_whatsapp_number(): string
+{
+    $cfg = loadTwilioConfig(SMTP_CONFIG_PATH);
+    return preg_replace('/\D+/', '', (string)($cfg['COMPANY_WHATSAPP_NUMBER'] ?? '')) ?? '';
+}
+
+function validate_twilio_webhook_signature(): bool
+{
+    if (PHP_SAPI === 'cli') {
+        return true;
+    }
+    $cfg = loadTwilioConfig(SMTP_CONFIG_PATH);
+    $authToken = trim((string)($cfg['TWILIO_AUTH_TOKEN'] ?? ''));
+    if ($authToken === '') {
+        return true;
+    }
+    $signature = trim((string)($_SERVER['HTTP_X_TWILIO_SIGNATURE'] ?? ''));
+    if ($signature === '') {
+        return false;
+    }
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $host = (string)($_SERVER['HTTP_HOST'] ?? '');
+    $uri = (string)($_SERVER['REQUEST_URI'] ?? '');
+    $url = "{$scheme}://{$host}{$uri}";
+    $params = $_POST;
+    ksort($params);
+    $data = $url;
+    foreach ($params as $k => $v) {
+        $data .= $k . $v;
+    }
+    $expected = base64_encode(hash_hmac('sha1', $data, $authToken, true));
+    return hash_equals($expected, $signature);
+}
+
+if (!validate_twilio_webhook_signature()) {
+    http_response_code(403);
+    echo '<?xml version="1.0" encoding="UTF-8"?><Response></Response>';
+    exit;
+}
 const LEAD_LINKS_DIR = __DIR__ . '/lead_links';
 const CHATBOT_QUESTIONS_PATH = __DIR__ . '/conf/chatbot_questions.json';
 const CHATBOT_FLOWS_PATH = __DIR__ . '/conf/chatbot_flows.json';
@@ -1532,7 +1585,7 @@ function create_lead_contact_short_link(
     $payload = [
         'created_at' => date('c'),
         'expires_at' => date('c', strtotime('+30 days')),
-        'whatsapp_number' => MACARI_WHATSAPP_NUMBER,
+        'whatsapp_number' => get_company_whatsapp_number(),
         'message' => $message,
         'lead' => [
             'tipo' => $tipoLead,

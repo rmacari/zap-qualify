@@ -5,8 +5,13 @@ Função: Executor de envios agendados e recorrentes do Zap Qualify.
 Uso sugerido no cron: * * * * * /opt/plesk/php/8.3/bin/php /caminho/para/zap/run_scheduled_messages.php
 */
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit('Forbidden: CLI execution only.');
+}
+
+ini_set('display_errors', '0');
+ini_set('display_startup_errors', '0');
 error_reporting(E_ALL);
 
 date_default_timezone_set('America/Sao_Paulo');
