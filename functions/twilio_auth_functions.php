@@ -7,14 +7,23 @@ Função: Autenticação, sessão, CSRF, usuários, permissões, admin principal
 if (!function_exists('twilioAuthStartSession')) {
     function twilioAuthStartSession()
     {
-        if (function_exists('session_status')) {
-            if (session_status() !== PHP_SESSION_ACTIVE) {
-                session_start();
+        $isActive = function_exists('session_status')
+            ? (session_status() === PHP_SESSION_ACTIVE)
+            : (session_id() !== '');
+
+        if (!$isActive) {
+            $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+                || (($_SERVER['SERVER_PORT'] ?? '') == '443');
+            if (PHP_VERSION_ID >= 70300) {
+                session_set_cookie_params([
+                    'lifetime' => 0,
+                    'path' => '/',
+                    'secure' => $isHttps,
+                    'httponly' => true,
+                    'samesite' => 'Lax',
+                ]);
             }
-        } else {
-            if (session_id() === '') {
-                session_start();
-            }
+            session_start();
         }
     }
 }
