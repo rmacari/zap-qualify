@@ -909,7 +909,7 @@ function handleLogoUpload($file, $uploadsDirPath)
 
     $extension = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
 
-    if (!in_array($extension, array('png', 'jpg', 'jpeg', 'webp'), true)) {
+    if (!in_array($extension, array('png', 'jpg', 'jpeg', 'webp'), true) || @getimagesize($file['tmp_name']) === false) {
         return array('ok' => false, 'uploaded' => false, 'path' => '', 'message' => 'Formato de logo inválido.');
     }
 

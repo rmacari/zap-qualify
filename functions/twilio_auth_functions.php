@@ -477,7 +477,7 @@ function twilioAuthEnsureCsrfToken()
         if (function_exists('random_bytes')) {
             $_SESSION['twilio_auth_csrf'] = bin2hex(random_bytes(32));
         } else {
-            $_SESSION['twilio_auth_csrf'] = md5(uniqid('', true) . mt_rand());
+            $_SESSION['twilio_auth_csrf'] = bin2hex(random_bytes(16));
         }
     }
 

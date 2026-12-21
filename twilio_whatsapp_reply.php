@@ -1568,7 +1568,7 @@ function create_lead_contact_short_link(
     try {
         $token = bin2hex(random_bytes(16));
     } catch (Throwable $e) {
-        $token = md5(uniqid('lead_', true));
+        $token = bin2hex(random_bytes(16));
     }
 
     $message = build_lead_whatsapp_text(
